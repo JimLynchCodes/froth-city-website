@@ -23,7 +23,6 @@ if (!url || !key) {
 }
 
 const reports = JSON.parse(readFileSync(resolve("src/data/reports.json"), "utf8"));
-const weekly = JSON.parse(readFileSync(resolve("src/data/weekly-5-5.json"), "utf8"));
 const supabase = createClient(url, key, { auth: { persistSession: false } });
 
 const reportRows = reports.map((report) => ({
@@ -39,35 +38,6 @@ const reportRows = reports.map((report) => ({
   href: report.href,
 }));
 
-const weekRows = [];
-for (const week of weekly.weeks) {
-  for (const side of ["long", "short"]) {
-    (week[side] || []).forEach((item, index) => {
-      weekRows.push({
-        week_of: week.weekOf,
-        side,
-        position: index + 1,
-        sector: item.sector,
-        etf: item.etf || null,
-        tickers: item.tickers || [],
-        thesis: item.thesis,
-        report_href: item.report || null,
-        example: Boolean(week.example),
-      });
-    });
-  }
-}
-
-const { error: clearWeeks } = await supabase.from("weekly_5_5").delete().not("id", "is", null);
-if (clearWeeks) {
-  console.error(clearWeeks.message);
-  process.exit(1);
-}
-const { error: weekError } = await supabase.from("weekly_5_5").insert(weekRows);
-if (weekError) {
-  console.error(weekError.message);
-  process.exit(1);
-}
 const { error: reportError } = await supabase.from("reports").upsert(reportRows);
 if (reportError) {
   console.error(reportError.message);
@@ -87,4 +57,4 @@ if (stale.length) {
     process.exit(1);
   }
 }
-console.log(`Synced ${reportRows.length} reports and ${weekRows.length} weekly rows.`);
+console.log(`Synced ${reportRows.length} reports.`);

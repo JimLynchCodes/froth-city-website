@@ -805,7 +805,7 @@ table.data a:hover { color: var(--brass); }
 
 .services {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr 1fr 1fr;
   gap: 1px;
   background: var(--line);
   border: 1px solid var(--line);

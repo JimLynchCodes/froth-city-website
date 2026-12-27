@@ -27,9 +27,9 @@ npm run preview
 
 ## Reports and the one-month rule
 
-`src/data/reports.json` is the list of notes: slug, title, tickers, industry, direction, publish date, and PDF file name. The reports table reads it. `npm run db:seed` writes `supabase/seed.sql` from that file and from `src/data/weekly-5-5.json`. `prebuild` regenerates the seed before `npm run build`.
+`src/data/reports.json` is the list of notes: slug, title, tickers, industry, direction, publish date, and PDF file name. The reports table reads it. `npm run db:seed` writes `supabase/seed.sql` from that file. `prebuild` regenerates the seed before `npm run build`.
 
-A note is free for everyone one calendar month after its publish date. Until then only Subscriber and Premium can open the PDF. Reader is the free tier. The same rule applies to each Weekly 5/5 week, counted from its Monday `week_of` date.
+A note is free for everyone 1 month after its publish date. Until then only Subscriber and Premium can open the PDF. Reader is the free tier.
 
 The long-form HTML of each note stays in `reports/<slug>/index.html`. The home page, feeds page, and noscript table are still written by hand. The catalog test checks that each note's date and PDF path still match the JSON.
 
@@ -45,8 +45,9 @@ Moved into the database, seeded from the JSON files:
 
 - `profiles`, created when someone signs up. Row Level Security lets a person read their own row and edit only `display_name`.
 - `reports`, the same fields as the JSON. Public read. Storage policies use the publish date.
-- `weekly_5_5`, one row per sector in a week. Example rows are public. A real week is readable by Subscriber and Premium, and by everyone else once it is a calendar month old. A date-only function lets the page say that a locked week exists without returning the sector names.
 - `contact_messages`. Anyone can insert. No one can read rows through the anon key.
+
+The retired sector-list table is dropped by `supabase/migrations/20261227010000_drop_weekly.sql`. Apply that migration with the others.
 
 Left static:
 
@@ -56,18 +57,9 @@ Left static:
 
 PDF gating is real on a build that has `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`. That build does not copy the PDFs into `dist/`. The download button asks Supabase Storage for a short-lived signed URL, and the bucket policy checks tier and date. A build without those keys still copies the PDFs into `dist/downloads/` so the current site keeps working, and a direct URL still bypasses the button. Local `npm run dev` can also serve the private files so the button can be tried. Set the Netlify keys, upload the PDFs, and redeploy to close the direct URL.
 
-## Weekly 5/5
+## Adding a report
 
-`/weekly-5-5/` is five sectors long and five sectors short. `src/data/weekly-5-5.json` holds the week of November 23, 2026, with `example` set to false. That week is for Subscriber and Premium members until December 23, 2026, one calendar month after its Monday. An `example: true` week, if you add one again, is shown as a placeholder and is hidden once a real week exists.
-
-To publish a week:
-
-1. Edit `src/data/weekly-5-5.json`. Add an object with `weekOf` (the Monday), `example: false`, and `long` and `short` arrays of up to five items. Each item has `sector`, an optional primary `etf`, an optional `tickers` array for further ETFs or stocks, `thesis`, and an optional `report` path when a note on the site matches.
-2. Run `npm run db:seed` so `supabase/seed.sql` matches.
-3. If this deployment has no Supabase keys, the next build reads the JSON and you are done.
-4. If Supabase is on, the site reads the table, not the JSON bundle. Run `npm run content:sync` with `SUPABASE_SERVICE_ROLE_KEY` in `.env.local`, or paste the new `insert` statements into the Supabase SQL editor. Do not put the service role key in Netlify or in a `VITE_` variable.
-
-A new equity note is the same pattern: add the page, add a row to `src/data/reports.json`, put the PDF in `private/downloads/`, run `npm run db:seed`, then `npm run content:sync` and `npm run storage:upload` when Supabase is on.
+Add the page, add a row to `src/data/reports.json`, put the PDF in `private/downloads/`, run `npm run db:seed`, then `npm run content:sync` and `npm run storage:upload` when Supabase is on.
 
 ## Local Supabase
 
@@ -118,7 +110,6 @@ Contact form rows land in `contact_messages`. Read them in the table editor. The
 - `/philosophy/` Philosophy
 - `/services/` Services
 - `/reports/` Reports, plus one page per report
-- `/weekly-5-5/` Weekly sector list
 - `/pricing/` Subscriptions
 - `/contact/` Contact
 - `/faq/` FAQ
