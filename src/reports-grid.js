@@ -97,6 +97,7 @@ if (host) {
         suppressHeaderMenuButton: true,
         cellClass: "ticker-cell",
         cellRenderer: (params) => {
+          if (!params.value) return "";
           const link = document.createElement("a");
           link.href = params.data.href;
           link.className = "ticker";
