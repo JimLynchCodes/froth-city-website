@@ -3,7 +3,7 @@
     "slug": "index-funds",
     "title": "Index Funds",
     "ticker": "SPY",
-    "tickers": ["SPY", "VOO", "SPYM", "RSP", "QQQ", "QQQM", "VGT"],
+    "tickers": ["SPY", "VOO", "SPYM", "RSP", "QQQ", "QQQM", "VGT", "HACK", "IHAK", "WCBR", "BUG"],
     "industry": "Index Funds / ETFs",
     "direction": "long",
     "published": "2026-12-26",
