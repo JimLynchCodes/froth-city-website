@@ -1245,6 +1245,17 @@ table.note caption { caption-side: bottom; padding-top: 8px; text-align: left; f
 .chart svg { display: block; width: 100%; height: auto; background: #fff; }
 .chart figcaption { margin-top: 8px; font-size: 0.82rem; color: var(--muted); }
 
+.report-disclaimer {
+  margin: 0 0 18px;
+  padding: 12px 14px;
+  border: 1px solid var(--line-strong);
+  background: #fff;
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+.pie-chart svg { max-width: 280px; margin-inline: auto; }
+
 .footnotes { margin-top: 18px; padding-left: 1.3em; }
 .footnotes li { margin-top: 12px; color: var(--muted); font-size: 0.92rem; }
 .footnotes a { color: var(--navy); text-decoration: underline; text-underline-offset: 3px; }
