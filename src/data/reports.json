@@ -1,5 +1,17 @@
 [
   {
+    "slug": "index-funds",
+    "title": "Index Funds",
+    "ticker": "SPY",
+    "tickers": ["SPY", "VOO", "SPYM", "RSP", "QQQ", "QQQM", "VGT"],
+    "industry": "Index Funds / ETFs",
+    "direction": "long",
+    "published": "2026-12-26",
+    "pdfPath": "index-funds.pdf",
+    "pdfFilename": "Index-Funds.pdf",
+    "href": "/reports/index-funds/"
+  },
+  {
     "slug": "memory",
     "title": "The Bullish Case for Memory: Micron, SK Hynix, and SanDisk",
     "ticker": "MU",
