@@ -4,11 +4,11 @@ import test from "node:test";
 import { buildSeed } from "../scripts/generate-seed.mjs";
 
 const reports = JSON.parse(readFileSync(new URL("../src/data/reports.json", import.meta.url)));
-const weekly = JSON.parse(readFileSync(new URL("../src/data/weekly-5-5.json", import.meta.url)));
 
 test("seed.sql is generated from the static catalog", () => {
   const seed = readFileSync(new URL("../supabase/seed.sql", import.meta.url), "utf8");
   assert.equal(seed, buildSeed());
+  assert.equal(seed.includes("weekly_5_5"), false);
 });
 
 test("every report page cites the catalog date and pdf", () => {
@@ -20,37 +20,33 @@ test("every report page cites the catalog date and pdf", () => {
   }
 });
 
-test("the weekly file is the November 23 sector list", () => {
-  assert.equal(weekly.weeks.length, 1);
-  const week = weekly.weeks[0];
-  assert.equal(week.weekOf, "2026-11-23");
-  assert.equal(week.example, false);
-  assert.deepEqual(
-    week.long.map((item) => item.sector),
-    ["Memory", "Safety / low volatility", "Healthcare", "Financials", "Bonds / cash-like"],
-  );
-  assert.deepEqual(
-    week.short.map((item) => item.sector),
-    ["Data center buildout", "Crypto miners turned AI data centers", "Hyperscalers", "Autos", "Housing tech"],
-  );
-  assert.deepEqual(week.long[0].tickers, ["KMEM", "MU", "SNDK", "SK Hynix"]);
-  assert.equal(week.long[0].report, "/reports/memory/");
-  assert.equal(week.short[0].report, "/reports/coreweave/");
-  assert.equal(week.short[2].report, "/reports/oracle/");
-  assert.equal(week.short[3].report, "/reports/lucid/");
-  assert.equal(JSON.stringify(week).toLowerCase().includes("boost"), false);
-  assert.equal(JSON.stringify(week).includes("\u2014") || JSON.stringify(week).includes("\u2013"), false);
+test("the weekly list is gone from the site copy", () => {
+  const pages = [
+    "../index.html",
+    "../services/index.html",
+    "../pricing/index.html",
+    "../faq/index.html",
+    "../login/index.html",
+    "../README.md",
+  ];
+  for (const file of pages) {
+    const text = readFileSync(new URL(file, import.meta.url), "utf8");
+    assert.equal(/weekly 5\/5|weekly-5-5|weekly_5_5/i.test(text), false, file);
+    assert.equal(/monthly 1-on-1|monthly one-hour|Monthly 1-hour/i.test(text), false, file);
+  }
 });
 
-test("new account and weekly copy has no em dash", () => {
+test("new account copy has no em dash", () => {
   const files = [
     "../login/index.html",
     "../account/index.html",
-    "../weekly-5-5/index.html",
+    "../services/index.html",
+    "../pricing/index.html",
+    "../faq/index.html",
     "../README.md",
     "../src/pages.js",
-    "../src/weekly.js",
     "../supabase/migrations/20261122150000_accounts.sql",
+    "../supabase/migrations/20261227010000_drop_weekly.sql",
   ];
   for (const file of files) {
     const text = readFileSync(new URL(file, import.meta.url), "utf8");

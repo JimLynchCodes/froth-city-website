@@ -4,7 +4,6 @@ import { bootAuth } from "./auth.js";
 import { signedPdfUrl, usesSignedPdf } from "./library.js";
 import { initAccountButton, initAccountPage, initContactForm, initLoginPage } from "./pages.js";
 import { sessionState } from "./session.js";
-import { initWeekly } from "./weekly.js";
 
 function initDownloads() {
   document.querySelectorAll("[data-pdf]").forEach((panel) => {
@@ -135,7 +134,6 @@ initAccountButton();
 initLoginPage();
 initAccountPage();
 initContactForm();
-initWeekly();
 bootAuth().then(() => {
   refreshAccess();
   window.addEventListener("froth-session", refreshAccess);
