@@ -16,7 +16,7 @@ export function buildSeed() {
     return `(${[
       sqlText(report.slug),
       sqlText(report.title),
-      sqlText(report.ticker),
+      report.ticker ? sqlText(report.ticker) : "''",
       tickers,
       sqlText(report.industry),
       sqlText(report.direction),

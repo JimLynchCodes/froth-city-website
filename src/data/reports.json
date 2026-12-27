@@ -2,7 +2,7 @@
   {
     "slug": "index-funds",
     "title": "Index Funds",
-    "ticker": "SPY",
+    "ticker": "",
     "tickers": ["SPY", "VOO", "SPYM", "RSP", "QQQ", "QQQM", "VGT", "HACK", "IHAK", "WCBR", "BUG"],
     "industry": "Index Funds / ETFs",
     "direction": "long",

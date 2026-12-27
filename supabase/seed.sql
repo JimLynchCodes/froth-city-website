@@ -6,7 +6,7 @@ delete from public.reports;
 insert into public.reports (
   slug, title, ticker, tickers, industry, direction, published_on, pdf_path, pdf_filename, href
 ) values
-('index-funds', 'Index Funds', 'SPY', array['SPY', 'VOO', 'SPYM', 'RSP', 'QQQ', 'QQQM', 'VGT', 'HACK', 'IHAK', 'WCBR', 'BUG']::text[], 'Index Funds / ETFs', 'long', '2026-11-27', 'index-funds.pdf', 'Index-Funds.pdf', '/reports/index-funds/'),
+('index-funds', 'Index Funds', '', array['SPY', 'VOO', 'SPYM', 'RSP', 'QQQ', 'QQQM', 'VGT', 'HACK', 'IHAK', 'WCBR', 'BUG']::text[], 'Index Funds / ETFs', 'long', '2026-11-27', 'index-funds.pdf', 'Index-Funds.pdf', '/reports/index-funds/'),
 ('memory', 'The Bullish Case for Memory: Micron, SK Hynix, and SanDisk', 'MU', array['MU', '000660.KS', 'SNDK']::text[], 'Semiconductors / Memory', 'long', '2026-11-22', 'memory.pdf', 'The-Bullish-Case-for-Memory-Micron-SK-Hynix-and-SanDisk.pdf', '/reports/memory/'),
 ('lucid', 'Lucid Group: The Cars Still Cost More Than They Sell For', 'LCID', array['LCID']::text[], 'Autos / Electric Vehicles', 'short', '2026-11-21', 'lucid.pdf', 'Lucid-Group-The-Cars-Still-Cost-More-Than-They-Sell-For.pdf', '/reports/lucid/'),
 ('six-flags', 'Six Flags: The Business of Fun Isn''t Much Fun', 'FUN', array['FUN']::text[], 'Leisure / Theme Parks', 'short', '2026-10-12', 'six-flags.pdf', 'Six-Flags-The-Business-of-Fun-Isnt-Much-Fun.pdf', '/reports/six-flags/'),
