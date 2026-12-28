@@ -1,5 +1,17 @@
 [
   {
+    "slug": "hunt-in-the-shadows",
+    "title": "Hunt in the Shadows, Not in the Spotlight",
+    "ticker": "",
+    "tickers": [],
+    "industry": "Short Strategy",
+    "direction": "short",
+    "published": "2026-12-28",
+    "pdfPath": "hunt-in-the-shadows.pdf",
+    "pdfFilename": "Hunt-in-the-Shadows.pdf",
+    "href": "/reports/hunt-in-the-shadows/"
+  },
+  {
     "slug": "index-funds",
     "title": "Index Funds",
     "ticker": "",
