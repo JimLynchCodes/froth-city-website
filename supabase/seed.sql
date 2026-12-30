@@ -6,6 +6,7 @@ delete from public.reports;
 insert into public.reports (
   slug, title, ticker, tickers, industry, direction, published_on, pdf_path, pdf_filename, href
 ) values
+('cybersecurity', 'Cybersecurity', '', array['HACK', 'IHAK', 'WCBR', 'BUG', 'CRWD', 'PANW', 'FTNT', 'ZS', 'NET']::text[], 'Cybersecurity', 'long', '2026-12-30', 'cybersecurity.pdf', 'Cybersecurity.pdf', '/reports/cybersecurity/'),
 ('index-funds', 'Index Funds', '', array['SPY', 'VOO', 'SPYM', 'RSP', 'QQQ', 'QQQM', 'VGT', 'HACK', 'IHAK', 'WCBR', 'BUG']::text[], 'Index Funds / ETFs', 'long', '2026-11-27', 'index-funds.pdf', 'Index-Funds.pdf', '/reports/index-funds/'),
 ('memory', 'The Bullish Case for Memory: Micron, SK Hynix, and SanDisk', 'MU', array['MU', '000660.KS', 'SNDK']::text[], 'Semiconductors / Memory', 'long', '2026-11-22', 'memory.pdf', 'The-Bullish-Case-for-Memory-Micron-SK-Hynix-and-SanDisk.pdf', '/reports/memory/'),
 ('lucid', 'Lucid Group: The Cars Still Cost More Than They Sell For', 'LCID', array['LCID']::text[], 'Autos / Electric Vehicles', 'short', '2026-11-21', 'lucid.pdf', 'Lucid-Group-The-Cars-Still-Cost-More-Than-They-Sell-For.pdf', '/reports/lucid/'),
