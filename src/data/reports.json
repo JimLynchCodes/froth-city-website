@@ -1,5 +1,17 @@
 [
   {
+    "slug": "cybersecurity",
+    "title": "Cybersecurity",
+    "ticker": "",
+    "tickers": ["HACK", "IHAK", "WCBR", "BUG", "CRWD", "PANW", "FTNT", "ZS", "NET"],
+    "industry": "Cybersecurity",
+    "direction": "long",
+    "published": "2026-12-30",
+    "pdfPath": "cybersecurity.pdf",
+    "pdfFilename": "Cybersecurity.pdf",
+    "href": "/reports/cybersecurity/"
+  },
+  {
     "slug": "index-funds",
     "title": "Index Funds",
     "ticker": "",
