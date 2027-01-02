@@ -1,5 +1,17 @@
 [
   {
+    "slug": "auto-parts",
+    "title": "Auto Parts Companies Are Blowing a Head Gasket",
+    "ticker": "",
+    "tickers": ["AZO", "ORLY", "AAP", "GPC", "BWA", "APTV", "MGA", "LEA"],
+    "industry": "Auto Parts / Aftermarket",
+    "direction": "short",
+    "published": "2027-01-01",
+    "pdfPath": "auto-parts.pdf",
+    "pdfFilename": "Auto-Parts-Companies-Are-Blowing-a-Head-Gasket.pdf",
+    "href": "/reports/auto-parts/"
+  },
+  {
     "slug": "index-funds",
     "title": "Index Funds",
     "ticker": "",

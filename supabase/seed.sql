@@ -6,6 +6,7 @@ delete from public.reports;
 insert into public.reports (
   slug, title, ticker, tickers, industry, direction, published_on, pdf_path, pdf_filename, href
 ) values
+('auto-parts', 'Auto Parts Companies Are Blowing a Head Gasket', '', array['AZO', 'ORLY', 'AAP', 'GPC', 'BWA', 'APTV', 'MGA', 'LEA']::text[], 'Auto Parts / Aftermarket', 'short', '2027-01-01', 'auto-parts.pdf', 'Auto-Parts-Companies-Are-Blowing-a-Head-Gasket.pdf', '/reports/auto-parts/'),
 ('index-funds', 'Index Funds', '', array['SPY', 'VOO', 'SPYM', 'RSP', 'QQQ', 'QQQM', 'VGT', 'HACK', 'IHAK', 'WCBR', 'BUG']::text[], 'Index Funds / ETFs', 'long', '2026-11-27', 'index-funds.pdf', 'Index-Funds.pdf', '/reports/index-funds/'),
 ('memory', 'The Bullish Case for Memory: Micron, SK Hynix, and SanDisk', 'MU', array['MU', '000660.KS', 'SNDK']::text[], 'Semiconductors / Memory', 'long', '2026-11-22', 'memory.pdf', 'The-Bullish-Case-for-Memory-Micron-SK-Hynix-and-SanDisk.pdf', '/reports/memory/'),
 ('lucid', 'Lucid Group: The Cars Still Cost More Than They Sell For', 'LCID', array['LCID']::text[], 'Autos / Electric Vehicles', 'short', '2026-11-21', 'lucid.pdf', 'Lucid-Group-The-Cars-Still-Cost-More-Than-They-Sell-For.pdf', '/reports/lucid/'),
